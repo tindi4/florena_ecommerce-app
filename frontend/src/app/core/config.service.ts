@@ -1,5 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 
+/** Attente maximale des réglages de la boutique avant d'afficher la page. */
+const SETTINGS_WAIT_MS = 3000;
+
 export interface DeliverySettings { suggestedFee: number; }
 export interface ShopBranding { shopName: string; primaryColor: string; logoUrl: string | null; }
 
@@ -23,13 +26,18 @@ export class ConfigService {
       if (cfg.googleMapsApiKey) this.googleMapsApiKey = String(cfg.googleMapsApiKey);
       if (cfg.defaultMapCenter) this.defaultMapCenter = cfg.defaultMapCenter;
     } catch { /* valeurs par défaut */ }
-    try {
-      const s = await (await fetch(`${this.apiUrl}/api/settings`)).json();
-      this.applyBranding(s);
-      this.currency.set(s.currency);
-      if (s.delivery) this.delivery.set(s.delivery);
-      this.shopWhatsapp.set(s.shopWhatsapp || '');
-    } catch { /* API indisponible : la page affichera ses propres erreurs */ }
+    // L'API peut mettre longtemps à répondre (serveur en veille qui redémarre) : on n'attend pas plus de
+    // SETTINGS_WAIT_MS pour afficher la page. Les réglages s'appliqueront dès leur arrivée (signaux).
+    const settings = fetch(`${this.apiUrl}/api/settings`)
+      .then((r) => r.json())
+      .then((s) => {
+        this.applyBranding(s);
+        this.currency.set(s.currency);
+        if (s.delivery) this.delivery.set(s.delivery);
+        this.shopWhatsapp.set(s.shopWhatsapp || '');
+      })
+      .catch(() => { /* API indisponible : la page affichera ses propres erreurs */ });
+    await Promise.race([settings, new Promise((resolve) => setTimeout(resolve, SETTINGS_WAIT_MS))]);
   }
 
   /**
