@@ -18,7 +18,7 @@ interface Kpi { label: string; value: number; link: string; params: Record<strin
   standalone: true,
   imports: [RouterLink, DatePipe, MoneyPipe, StatusBadge, PayBadge],
   template: `
-    <section class="adm-hero">
+    <section class="adm-hero photo">
       <div class="adm-hero-txt">
         <span class="eyebrow">{{ today | date:'EEEE d MMMM yyyy' }}</span>
         <h1>Bonjour {{ auth.user()?.name }}</h1>
@@ -27,7 +27,6 @@ interface Kpi { label: string; value: number; link: string; params: Record<strin
           @else { Tout est à jour : aucune commande en attente. }
         } @else { Voici où en est votre boutique aujourd'hui. }</p>
       </div>
-      <img src="img/admin-welcome.svg" alt="" aria-hidden="true" />
     </section>
 
     <nav class="quick-cards" aria-label="Raccourcis">
