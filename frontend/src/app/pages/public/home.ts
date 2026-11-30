@@ -30,7 +30,7 @@ const UNIVERS = [
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </a>
             @if (account.customer()) { <a routerLink="/mon-compte" class="btn ghost">Mon compte</a> }
-            @else { <a routerLink="/connexion" class="btn ghost">Se connecter</a> }
+            @else { <a routerLink="/connexion" class="btn gold">Se connecter</a> }
           </div>
           <ol class="hero-steps" aria-label="Comment commander">
             <li><b>01</b>Je choisis</li>

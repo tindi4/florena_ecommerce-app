@@ -12,7 +12,7 @@ import { MyOrdersService } from '../../core/my-orders.service';
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   template: `
-    <div class="container auth-split" [class.is-register]="mode() === 'register'">
+    <div class="container auth-split">
       <aside class="auth-side">
         <span class="auth-deco" aria-hidden="true"></span>
         <span class="eyebrow">Espace client</span>

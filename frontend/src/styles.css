@@ -831,22 +831,21 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-forgot { color: v
 /* ===== Connexion / inscription du client : panneau coloré à gauche, formulaire à droite ===== */
 .auth-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; margin-block: 3rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); max-width: 1040px; }
 .auth-side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 3rem 2.75rem; color: #fff;
-  background: linear-gradient(155deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 58%, #06110d) 100%); transition: background .4s; }
-.is-register .auth-side { background: linear-gradient(155deg, #b08a52 0%, #8d6b3c 38%, var(--brand) 100%); }
+  background: linear-gradient(155deg, #b08a52 0%, #8d6b3c 38%, var(--brand) 100%); }
 .auth-deco { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255, 255, 255, .08); box-shadow: -140px 340px 0 40px rgba(255, 255, 255, .05), 60px 220px 0 -60px rgba(255, 255, 255, .1); }
 .auth-side > * { position: relative; }
-.auth-side .eyebrow { color: rgba(255, 255, 255, .75); }
-.is-register .auth-side .eyebrow { color: #fff; }
+.auth-side .eyebrow { color: #fff; }
 .auth-side h1 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.2; margin-bottom: .75rem; overflow-wrap: anywhere; }
-.auth-side p { color: rgba(255, 255, 255, .85); font-weight: 300; margin-bottom: 1.75rem; }
+.auth-side p { color: #fff; margin-bottom: 1.75rem; }
 .auth-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; font-size: .9rem; }
 .auth-perks li { display: flex; align-items: center; gap: .75rem; } .auth-perks svg { flex: none; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
 .auth-main { padding: 2.5rem 2.75rem; }
 .auth-main .tabs { margin-bottom: 1.5rem; }
 #main .auth-main form.card { border: 0; padding: 0; background: none; }
 .auth-main .btn.block { margin-top: .5rem; min-height: 50px; }
-.is-register .auth-main .btn.block { background: #8d6b3c; border-color: #8d6b3c; } .is-register .auth-main .btn.block:hover { background: #765730; }
-.is-register .auth-main .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
+.auth-main .btn.block { background: #8d6b3c; border-color: #8d6b3c; color: #fff; } .auth-main .btn.block:hover { background: #765730; }
+.auth-main .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-main .btn.block { color: #fff; } & .auth-main .tab.on { color: #d3b27c; border-color: #d3b27c; } }
 @media (max-width: 860px) {
   .auth-split { grid-template-columns: 1fr; margin-block: 1.5rem; }
   .auth-side { padding: 1.75rem 1.5rem; } .auth-side p { margin-bottom: 0; } .auth-perks { display: none; }
@@ -873,6 +872,9 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-forgot { color: v
 .hero-cta { display: flex; justify-content: center; align-items: center; gap: .9rem; flex-wrap: wrap; }
 .hero .hero-cta .btn.ghost { min-height: 54px; padding-inline: 2rem; background: transparent; border-color: color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); box-shadow: none; }
 .hero .hero-cta .btn.ghost:hover { border-color: var(--brand); color: var(--brand); background: var(--surface); }
+/* « Se connecter » : le doré de la page de connexion (assez foncé pour un texte blanc lisible). */
+.hero .hero-cta .btn.gold { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; box-shadow: 0 12px 26px rgba(141, 107, 60, .3); }
+.hero .hero-cta .btn.gold:hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
 
 /* ===== En-tête : menu du compte sous l'avatar ===== */
 .acct-menu-wrap { position: relative; }

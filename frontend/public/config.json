@@ -1,5 +1,6 @@
 {
   "apiUrl": "https://florena-store.onrender.com",
+  "currency": "XOF",
   "googleMapsApiKey": "",
      "defaultMapCenter": { "lat": 6.1725, "lng": 1.2314 }
   

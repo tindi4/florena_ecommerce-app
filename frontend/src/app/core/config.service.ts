@@ -13,7 +13,8 @@ export class ConfigService {
   googleMapsApiKey = '';
   defaultMapCenter = { lat: 6.1725, lng: 1.2314 };
   readonly shopName = signal('Ma Boutique');
-  readonly currency = signal('EUR');
+  readonly currency = signal('XOF');
+  private fixedCurrency = false;   // devise imposée par config.json : elle prime sur celle de l'API
   readonly delivery = signal<DeliverySettings>({ suggestedFee: 1000 });
   readonly shopWhatsapp = signal('');
   readonly primaryColor = signal('#0d4f4c');
@@ -24,6 +25,7 @@ export class ConfigService {
       const cfg = await (await fetch('/config.json', { cache: 'no-store' })).json();
       if (cfg.apiUrl !== undefined) this.apiUrl = String(cfg.apiUrl).replace(/\/$/, '');
       if (cfg.googleMapsApiKey) this.googleMapsApiKey = String(cfg.googleMapsApiKey);
+      if (cfg.currency) { this.currency.set(String(cfg.currency).toUpperCase()); this.fixedCurrency = true; }
       if (cfg.defaultMapCenter) this.defaultMapCenter = cfg.defaultMapCenter;
     } catch { /* valeurs par défaut */ }
     // L'API peut mettre longtemps à répondre (serveur en veille qui redémarre) : on n'attend pas plus de
@@ -32,7 +34,7 @@ export class ConfigService {
       .then((r) => r.json())
       .then((s) => {
         this.applyBranding(s);
-        this.currency.set(s.currency);
+        if (!this.fixedCurrency) this.currency.set(s.currency);
         if (s.delivery) this.delivery.set(s.delivery);
         this.shopWhatsapp.set(s.shopWhatsapp || '');
       })
