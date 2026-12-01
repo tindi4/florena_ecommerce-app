@@ -19,13 +19,20 @@ interface Kpi { label: string; value: number; link: string; params: Record<strin
   imports: [RouterLink, DatePipe, MoneyPipe, StatusBadge, PayBadge],
   template: `
     <section class="adm-hero photo">
-      <div class="adm-hero-txt">
-        <span class="eyebrow">{{ today | date:'EEEE d MMMM yyyy' }}</span>
-        <h1>Bonjour {{ auth.user()?.name }}</h1>
-        <p>@if (d(); as d) {
-          @if (d.counts.enAttente > 0) { {{ d.counts.enAttente }} commande{{ d.counts.enAttente > 1 ? 's attendent' : ' attend' }} votre confirmation. }
-          @else { Tout est à jour : aucune commande en attente. }
-        } @else { Voici où en est votre boutique aujourd'hui. }</p>
+      <div class="hello">
+        <time class="hello-date" [attr.datetime]="today | date:'yyyy-MM-dd'" [attr.aria-label]="today | date:'EEEE d MMMM yyyy'">
+          <span>{{ today | date:'EEEE' }}</span><b>{{ today | date:'d' }}</b><span>{{ today | date:'MMM yyyy' }}</span>
+        </time>
+        <div class="hello-txt">
+          <h1><span>Bonjour,</span> {{ auth.user()?.name }}</h1>
+          @if (d(); as d) {
+            <a class="hello-note" [class.on]="d.counts.enAttente > 0" routerLink="/admin/commandes" [queryParams]="{ status: 'EN_ATTENTE' }">
+              <i aria-hidden="true"></i>
+              @if (d.counts.enAttente > 0) { Vous avez {{ d.counts.enAttente }} commande{{ d.counts.enAttente > 1 ? 's' : '' }} en attente }
+              @else { Vous n'avez aucune commande en attente }
+            </a>
+          }
+        </div>
       </div>
     </section>
 
@@ -36,7 +43,7 @@ interface Kpi { label: string; value: number; link: string; params: Record<strin
       </a>
       @if (auth.can('products')) {
         <a class="quick-card" routerLink="/admin/produits/nouveau">
-          <span class="kpi-ico t-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
+          <span class="kpi-ico t-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
           <span><strong>Nouvel article</strong><small>L'ajouter à la boutique en 4 étapes</small></span>
         </a>
       }

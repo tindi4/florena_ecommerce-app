@@ -23,7 +23,7 @@ import { ApiService, toApiError } from '../../core/api.service';
           <p class="hint">Indiquez au moins un téléphone ou un e-mail pour que nous puissions vous répondre.</p>
           <div class="field"><label for="o">Numéro de commande (facultatif)</label><input id="o" class="input" formControlName="orderNumber" placeholder="CMD-XXXXXXXXXX" /></div>
           <div class="field"><label for="m">Votre message</label><textarea id="m" class="input" formControlName="message" maxlength="2000"></textarea></div>
-          <button class="btn" type="submit" [disabled]="sending()">Envoyer le message</button>
+          <button class="btn wa-send" type="submit" [disabled]="sending()">Envoyer le message</button>
         </form>
       }
     </div>`,

@@ -35,7 +35,7 @@ const VIEWS = [
 
     @if (loading()) { <div class="spinner"></div> }
     @else if (!data()?.items?.length) {
-      <div class="empty card"><h3>{{ view() === 'todo' ? 'Rien à traiter 🎉' : 'Aucune commande' }}</h3><p>{{ view() === 'todo' ? 'Toutes les commandes en cours sont traitées.' : 'Aucune commande ne correspond à cette vue.' }}</p></div>
+      <div class="empty card"><h3>{{ view() === 'todo' ? 'Rien à traiter' : 'Aucune commande' }}</h3><p>{{ view() === 'todo' ? 'Toutes les commandes en cours sont traitées.' : 'Aucune commande ne correspond à cette vue.' }}</p></div>
     } @else {
       <div class="olist">
         @for (o of data()!.items; track o.id) {

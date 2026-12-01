@@ -33,7 +33,7 @@ const STEPS: { status: OrderStatus; label: string; hint: string }[] = [
   template: `
     <div class="container section narrow">
       <header class="page-head"><span class="eyebrow">Suivi en direct</span><h1>Où en est ma commande ?</h1></header>
-      <div class="tabs" role="tablist">
+      <div class="tabs gold" role="tablist">
         <button role="tab" type="button" class="tab" [class.on]="mode() === 'simple'" [attr.aria-selected]="mode() === 'simple'" (click)="mode.set('simple')">Avec mon téléphone</button>
         <button role="tab" type="button" class="tab" [class.on]="mode() === 'code'" [attr.aria-selected]="mode() === 'code'" (click)="mode.set('code')">Avec mon code</button>
       </div>

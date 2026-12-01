@@ -85,7 +85,7 @@ const UNIVERS = [
       }
       @else {
         <div class="pgrid">@for (p of products(); track p.id) { <app-product-card [p]="p" /> }</div>
-        <div class="see-all"><a routerLink="/catalogue" class="btn">Voir tous les articles
+        <div class="see-all"><a routerLink="/catalogue" class="btn gold">Voir tous les articles
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a></div>
       }
