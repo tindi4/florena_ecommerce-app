@@ -555,7 +555,7 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) {
   & .brand, & .hdr-icon, & .arrow-link, & .pcard-body h3 a, & .pcard-more, & .nav a.on, & .nav a:hover { color: var(--ink); }
   & .nav a, & .foot-links a { color: var(--muted); }
   & .eyebrow, & .trust-item, & .foot-tag, & .brand-name::after, & .foot-brand::after { color: color-mix(in srgb, var(--brand) 45%, #fff); }
-  & .hero .eyebrow { color: var(--ink); } & .promise .eyebrow { color: var(--gold); }
+  & .hero .eyebrow { color: var(--ink); } & .promise .eyebrow { color: #f3cd8b; }
   & .promise .btn { color: #1f2a26; } & .utile, & .utile-cap strong { color: var(--ink); } & .search .input, & .search-field .input { background: var(--soft); border-color: transparent; }
 }
 .adm-role { color: #8fb0ae; font-size: .78rem; }
@@ -1133,3 +1133,28 @@ body.no-scroll { overflow: hidden; }
   background: linear-gradient(90deg, rgba(12, 18, 20, .86) 0%, rgba(12, 18, 20, .78) 45%, rgba(12, 18, 20, .12) 100%), var(--photo) center 30% / cover #1a1416; }
 .adm-hero.photo .eyebrow { color: #f0d9a8; } .adm-hero.photo p { color: #fff; }
 @media (max-width: 860px) { .adm-hero.photo { min-height: 200px; background: linear-gradient(rgba(12, 18, 20, .74), rgba(12, 18, 20, .74)), var(--photo) center 30% / cover #1a1416; } }
+
+/* ===== Menu de l'administration : violet → prune, indépendant de la couleur réglée dans « Réglages » ===== */
+.adm { --side-bg: #4a1d86; --side-accent: #f3cd8b; }
+.adm-side { background: linear-gradient(185deg, #4c1d95 0%, #65207f 48%, #541346 100%); }
+.adm-side nav a { color: rgba(255, 255, 255, .9); } .adm-side nav a:hover { background: rgba(255, 255, 255, .12); }
+.adm-side nav a.on { background: rgba(255, 255, 255, .2); } .adm-side nav a.on::before { background: var(--side-accent); }
+.adm-nav-label { color: rgba(255, 255, 255, .75); } .adm-brand small { color: var(--side-accent); }
+.adm-avatar { background: var(--side-accent); color: #3b0f36; }
+.adm-side .pill.hot, .adm.mini .adm-side nav .pill, .adm .bell-count { background: #ffc069; color: #3b0f36; font-weight: 600; }
+.adm-foot { border-top-color: rgba(255, 255, 255, .22); }
+.adm-foot .btn.ghost { border-color: rgba(255, 255, 255, .45); color: #fff; } .adm-foot .btn.ghost:hover { background: rgba(255, 255, 255, .16); }
+@media (max-width: 860px) { .adm-top { background: linear-gradient(90deg, #4c1d95 0%, #65207f 60%, #541346 100%); } }
+/* Replier / fermer : pastille blanche, flèches et croix épaisses. */
+.adm-fold, .adm-close { border: 0; background: #fff; color: #5b1a78; box-shadow: 0 4px 14px rgba(20, 0, 40, .35); }
+.adm-fold:hover, .adm-close:hover { background: var(--side-accent); color: #3b0f36; }
+.adm-fold { width: 38px; height: 38px; }
+.adm-fold .ico, .adm-close .ico { width: 22px; height: 22px; stroke-width: 2.6; }
+
+/* ===== Site public : violet dégradé (initiale de l'en-tête, bas de l'accueil) et boutons dorés ===== */
+.site-header .brand-mark { background: linear-gradient(140deg, #5b21b6 0%, #7a1f98 55%, #6b1650 100%); color: #fff; }
+.site-header .brand-mark::after { border-color: #f3cd8b; }
+.promise { background: radial-gradient(70% 120% at 88% 10%, rgba(255, 255, 255, .1) 0%, transparent 60%), linear-gradient(120deg, #4c1d95 0%, #65207f 50%, #541346 100%); color: #fff; }
+.promise .eyebrow { color: #f3cd8b; } .promise p { opacity: .95; font-weight: 400; } .promise-mono { color: rgba(255, 255, 255, .09); }
+#main .btn.gold { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
+#main .btn.gold:hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }

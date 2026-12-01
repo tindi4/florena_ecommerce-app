@@ -13,7 +13,7 @@ function readMini(): boolean { try { return localStorage.getItem(MINI_KEY) === '
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   host: { '(document:keydown.escape)': 'menu.set(false)' },
   template: `
-    <div class="adm" [class.open]="menu()" [class.mini]="mini()" (click)="counters.unlock()">
+    <div class="adm" [class.open]="menu()" [class.mini]="mini()" (click)="counters.unlock(); foldOnEmptyClick($event)">
       <header class="adm-top">
         <button class="adm-burger" type="button" (click)="menu.set(!menu())" aria-label="Ouvrir le menu" aria-controls="adm-side" [attr.aria-expanded]="menu()">☰</button>
         @if (cfg.logoUrl(); as logo) { <img class="adm-logo" [src]="logo" alt="" /> }
@@ -32,7 +32,7 @@ function readMini(): boolean { try { return localStorage.getItem(MINI_KEY) === '
           @else { <span class="brand-mark" aria-hidden="true">{{ cfg.shopName().charAt(0) }}</span> }
           <div class="nav-lbl"><strong>{{ cfg.shopName() }}</strong><small>Administration</small></div>
           <button class="adm-fold" type="button" (click)="toggleMini()" aria-controls="adm-side" [attr.aria-expanded]="!mini()" [attr.aria-label]="mini() ? 'Dérouler le menu' : 'Replier le menu'" [attr.title]="mini() ? 'Dérouler le menu' : 'Replier le menu'">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.5 5v14M16 9.5 13.5 12l2.5 2.5"/></svg></button>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 6-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
           <button class="adm-close" type="button" (click)="menu.set(false)" aria-label="Fermer le menu">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
@@ -88,6 +88,17 @@ export class AdminShell implements OnInit, OnDestroy {
   toggleMini() {
     this.mini.set(!this.mini());
     try { localStorage.setItem(MINI_KEY, this.mini() ? '1' : '0'); } catch { /* stockage indisponible */ }
+  }
+  /**
+   * Ordinateur : un clic dans un espace vide de la page replie le menu (pas sur un lien, un bouton, un champ ou une
+   * fenêtre, ni pendant une sélection de texte). Non mémorisé : seul le bouton change le réglage de l'appareil.
+   */
+  foldOnEmptyClick(e: MouseEvent) {
+    const el = e.target as HTMLElement;
+    if (this.mini() || !el.isConnected || !matchMedia('(min-width: 861px)').matches) return;
+    if (el.closest('.adm-side, .adm-top, .modal-backdrop, .modal, a, button, input, select, textarea, label, summary, option, [role="dialog"], [contenteditable]')) return;
+    if (getComputedStyle(el).cursor === 'pointer' || getSelection()?.toString()) return;
+    this.mini.set(true);
   }
   ngOnInit() { this.counters.start(); }
   ngOnDestroy() { this.counters.stop(); }

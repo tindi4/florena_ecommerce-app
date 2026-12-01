@@ -47,7 +47,7 @@ const STEPS: { status: OrderStatus; label: string; hint: string }[] = [
               <span class="hint">Celui que vous avez écrit en passant la commande. Le prénom ou le nom seul suffit.</span></div>
           </div>
           @if (findError()) { <div class="notice error" role="alert">{{ findError() }}</div> }
-          <button class="btn" type="submit" [disabled]="finding()">{{ finding() ? 'Recherche…' : 'Retrouver mes commandes' }}</button>
+          <button class="btn gold" type="submit" [disabled]="finding()">{{ finding() ? 'Recherche…' : 'Retrouver mes commandes' }}</button>
         </form>
 
         @if (found(); as list) {
@@ -73,7 +73,7 @@ const STEPS: { status: OrderStatus; label: string; hint: string }[] = [
       <form class="card" [formGroup]="form" (ngSubmit)="search()" novalidate>
         <div class="field"><label for="no">Code complet ou numéro de commande</label><input id="no" class="input" formControlName="orderNumber" placeholder="CMD-XXXXXXXXXX" autocapitalize="characters" autocomplete="off" />
           <span class="hint">Il figure sur la page affichée après votre commande et dans les messages de la boutique.</span></div>
-        <button class="btn" type="submit" [disabled]="loading()">Voir ma commande</button>
+        <button class="btn gold" type="submit" [disabled]="loading()">Voir ma commande</button>
       </form>
       }
       @if (error()) { <div class="notice error mt" role="alert">{{ error() }}</div> }
