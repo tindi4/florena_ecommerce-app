@@ -35,10 +35,11 @@
   color-scheme: light;
 }
 /* Site public : fond blanc (l'administration garde son fond gris, qui détache les cartes). */
-html:not(:has(.adm, .login-page)) { --bg: #ffffff; }
-/* Site public : violet, quelle que soit la couleur de « Réglages » (qui reste celle de l'administration).
+/* Palette apaisée : blanc, gris et cendre. Le violet ne reste que sur l'initiale et la pastille du panier. */
+html:not(:has(.adm, .login-page)) { --bg: #ffffff; --soft: #f6f6f7; --hero: #f7f7f8; --ink: #3a3d42; --muted: #6c7076; --line: #dfe1e4; --signal: #6c7076; --violet: #5f2182; }
+/* Site public : gris cendre, quelle que soit la couleur de « Réglages » (qui reste celle de l'administration).
    !important : la couleur de « Réglages » est posée en style sur <html> (voir ConfigService.applyBranding). */
-html:not(:has(.adm, .login-page)) { --brand: #5f2182 !important; --brand-ink: #ffffff !important; }
+html:not(:has(.adm, .login-page)) { --brand: #5c6067 !important; --brand-ink: #ffffff !important; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); font-variant-numeric: lining-nums; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 14px; font-weight: 400; -webkit-font-smoothing: antialiased; }
@@ -834,7 +835,7 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-forgot { color: v
 /* ===== Connexion / inscription du client : panneau coloré à gauche, formulaire à droite ===== */
 .auth-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; margin-block: 3rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); max-width: 1040px; }
 .auth-side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 3rem 2.75rem; color: #fff;
-  background: linear-gradient(155deg, #b08a52 0%, #8d6b3c 38%, var(--brand) 100%); }
+  background: linear-gradient(155deg, #a37c45 0%, #8d6b3c 45%, #6f5128 100%); }
 .auth-deco { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255, 255, 255, .08); box-shadow: -140px 340px 0 40px rgba(255, 255, 255, .05), 60px 220px 0 -60px rgba(255, 255, 255, .1); }
 .auth-side > * { position: relative; }
 .auth-side .eyebrow { color: #fff; }
@@ -846,9 +847,6 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-forgot { color: v
 .auth-main .tabs { margin-bottom: 1.5rem; }
 #main .auth-main form.card { border: 0; padding: 0; background: none; }
 .auth-main .btn.block { margin-top: .5rem; min-height: 50px; }
-.auth-main .btn.block { background: #8d6b3c; border-color: #8d6b3c; color: #fff; } .auth-main .btn.block:hover { background: #765730; }
-.auth-main .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
-html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-main .btn.block { color: #fff; } & .auth-main .tab.on { color: #d3b27c; border-color: #d3b27c; } }
 @media (max-width: 860px) {
   .auth-split { grid-template-columns: 1fr; margin-block: 1.5rem; }
   .auth-side { padding: 1.75rem 1.5rem; } .auth-side p { margin-bottom: 0; } .auth-perks { display: none; }
@@ -875,9 +873,6 @@ html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .auth-main .btn.block {
 .hero-cta { display: flex; justify-content: center; align-items: center; gap: .9rem; flex-wrap: wrap; }
 .hero .hero-cta .btn.ghost { min-height: 54px; padding-inline: 2rem; background: transparent; border-color: color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); box-shadow: none; }
 .hero .hero-cta .btn.ghost:hover { border-color: var(--brand); color: var(--brand); background: var(--surface); }
-/* « Se connecter » : le doré de la page de connexion (assez foncé pour un texte blanc lisible). */
-.hero .hero-cta .btn.gold { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; box-shadow: 0 12px 26px rgba(141, 107, 60, .3); }
-.hero .hero-cta .btn.gold:hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
 
 /* ===== En-tête : menu du compte sous l'avatar ===== */
 .acct-menu-wrap { position: relative; }
@@ -1154,10 +1149,47 @@ body.no-scroll { overflow: hidden; }
 .adm-fold { width: 38px; height: 38px; }
 .adm-fold .ico, .adm-close .ico { width: 22px; height: 22px; stroke-width: 2.6; }
 
-/* ===== Site public : violet dégradé (initiale de l'en-tête, bas de l'accueil) et boutons dorés ===== */
+/* ===== Site public : seules touches de violet, l'initiale de la boutique et la pastille du panier ===== */
 .site-header .brand-mark { background: linear-gradient(140deg, #5b21b6 0%, #7a1f98 55%, #6b1650 100%); color: #fff; }
-.site-header .brand-mark::after { border-color: #f3cd8b; }
-.promise { background: radial-gradient(70% 120% at 88% 10%, rgba(255, 255, 255, .1) 0%, transparent 60%), linear-gradient(120deg, #4c1d95 0%, #65207f 50%, #541346 100%); color: #fff; }
-.promise .eyebrow { color: #f3cd8b; } .promise p { opacity: .95; font-weight: 400; } .promise-mono { color: rgba(255, 255, 255, .09); }
-#main .btn.gold { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
-#main .btn.gold:hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
+.site-header .brand-mark::after { border-color: rgba(255, 255, 255, .6); }
+.site-header .cart-link .cart-count { background: var(--violet); color: #fff; }
+/* « Se connecter » de la bannière : blanc bordé de gris. */
+#main .hero .btn.gold { border-color: #c9cbcf; background: var(--surface); color: var(--ink); box-shadow: none; }
+#main .hero .btn.gold:hover { background: var(--soft); border-color: var(--brand); }
+#main .hero .btn:not(.gold, .ghost) { box-shadow: 0 8px 20px rgba(60, 64, 70, .14); }
+html:not(:has(.adm, .login-page)) :is(.btn.wa, .wa-float) { background: var(--brand); border-color: var(--brand); color: #fff; }
+html:not(:has(.adm, .login-page)) .btn.wa:hover { background: var(--brand-hover); }
+html:not(:has(.adm, .login-page)) .wa-float { box-shadow: 0 6px 18px rgba(40, 44, 50, .2); }
+html:not(:has(.adm, .login-page)) .announce { background: var(--soft); color: var(--muted); border-bottom: 1px solid var(--line); }
+html:not(:has(.adm, .login-page)) .announce a { color: var(--ink); }
+/* Bas de l'accueil : clair, sur gris très pâle. */
+.promise { background: var(--soft); color: var(--ink); }
+#main .promise .eyebrow { color: var(--muted); } .promise p { color: var(--muted); opacity: 1; font-weight: 400; }
+.promise-mono { color: color-mix(in srgb, var(--ink) 5%, transparent); }
+#main .promise .btn { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); } #main .promise .btn:hover { background: var(--brand-hover); }
+
+html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .tab.on { color: #d3d6da; border-color: #d3d6da; } & .track-help > svg { color: #d3d6da; } }
+
+/* Doré conservé : connexion / création de compte et page Suivi. */
+#main :is(.auth-main .btn.block, form .btn.gold) { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
+#main :is(.auth-main .btn.block, form .btn.gold):hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
+.auth-main .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) .auth-main .tab.on { color: #d3b27c; border-color: #d3b27c; }
+
+/* ===== Téléphone : pied de page « Raccourcis » ===== */
+.foot-m { display: none; }
+@media (max-width: 760px) {
+  #main .promise { background: var(--surface); padding: 3.5rem 0; } #main .promise-mono { display: none; }
+  .site-footer { background: var(--soft); padding: 1.9rem 0 calc(1.6rem + env(safe-area-inset-bottom)); }
+  .site-footer > .container { display: none; }
+  .foot-m { display: block; padding-inline: 20px; }
+  .site-footer .foot-m .foot-m-wa { display: flex; align-items: center; gap: .9rem; padding: 1.05rem 1.1rem; margin-bottom: .8rem; border-radius: 18px; background: var(--brand); color: #fff; text-decoration: none; }
+  .foot-m-wa > span:not(.foot-m-ico) { flex: 1; min-width: 0; line-height: 1.4; } .foot-m-wa strong { display: block; font-size: .95rem; font-weight: 600; } .foot-m-wa > svg { flex: none; }
+  .foot-m-ico { flex: none; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .16); display: grid; place-items: center; }
+  .foot-m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .site-footer .foot-m .foot-m-grid a { padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; line-height: 1.4; }
+  .foot-m-grid svg { display: block; margin-bottom: .6rem; color: var(--muted); } .foot-m-grid strong { display: block; font-size: .88rem; font-weight: 500; } .foot-m-grid small { font-size: .75rem; color: var(--muted); }
+  .foot-m-sign { margin-top: 1.7rem; text-align: center; } .foot-m-sign p { margin: .2rem 0 .9rem; } .foot-m-sign small { font-size: .75rem; }
+  .foot-m-sign strong { font-size: 1.35rem; font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
+  .wa-float { transition: opacity .25s, visibility .25s; } .wa-float.away { opacity: 0; visibility: hidden; }
+}

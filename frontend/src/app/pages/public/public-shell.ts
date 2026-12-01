@@ -1,4 +1,4 @@
-import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ConfigService } from '../../core/config.service';
 import { CartService } from '../../core/cart.service';
@@ -70,7 +70,21 @@ import { CartDrawer } from '../../shared/cart-drawer';
     </header>
     <main id="main"><router-outlet /></main>
     <app-cart-drawer />
-    <footer class="site-footer">
+    <footer class="site-footer" #footer>
+      <!-- Téléphone : version « Raccourcis » ; au-delà de 760 px, le pied de page en colonnes ci-dessous. -->
+      <div class="foot-m">
+        @if (waLink(); as link) {
+          <a class="foot-m-wa" [href]="link" target="_blank" rel="noopener"><span class="foot-m-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 .6.300 1.100.4 1.500.5.600.2 1.200.2 1.600.1.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z"/></svg></span><span><strong>Une question ?</strong>Discuter sur WhatsApp</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        }
+        <nav class="foot-m-grid" aria-label="Pied de page">
+          <a routerLink="/catalogue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><strong>Catalogue</strong><small>Toutes les pièces</small></a>
+          <a routerLink="/suivi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><strong>Suivi</strong><small>Où est ma commande</small></a>
+          @if (account.customer()) { <a routerLink="/mon-compte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><strong>Mon compte</strong><small>Mes commandes</small></a> }
+          @else { <a routerLink="/connexion"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><strong>Mon compte</strong><small>Connexion, inscription</small></a> }
+          <a routerLink="/contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><strong>Nous écrire</strong><small>Message à la boutique</small></a>
+        </nav>
+        <div class="foot-m-sign"><strong>{{ cfg.shopName() }}.</strong><p>L’élégance ne s’impose pas, elle se remarque.</p><small>© {{ year }} {{ cfg.shopName() }}</small></div>
+      </div>
       <div class="container foot">
         <div>
           <strong class="foot-brand">{{ cfg.shopName() }}</strong>
@@ -92,7 +106,7 @@ import { CartDrawer } from '../../shared/cart-drawer';
       <div class="container foot-bottom"><span>© {{ year }} {{ cfg.shopName() }}</span><span>Sélection soignée, commande sans paiement en ligne.</span></div>
     </footer>
     @if (waLink(); as link) {
-      <a class="wa-float" [href]="link" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+      <a class="wa-float" [class.away]="footerSeen()" [href]="link" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.900 2.900 4.600 4 .6.300 1.100.4 1.500.5.600.2 1.200.2 1.600.1.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3Z"/></svg>
       </a>
     }`,
@@ -113,7 +127,18 @@ export class PublicShell {
   private url = signal(this.router.url);
   showAnnounce = computed(() => /^\/(suivi|contact)(\/|\?|$)/.test(this.url()));
   waLink = () => this.cfg.whatsappLink(`Bonjour ${this.cfg.shopName()}, j'ai une question.`);
+  /** Sur téléphone, le bouton WhatsApp flottant s'efface quand le pied de page (qui a le sien) arrive à l'écran. */
+  footerSeen = signal(false);
+  private footer = viewChild<ElementRef<HTMLElement>>('footer');
+  private destroyRef = inject(DestroyRef);
   constructor() {
+    afterNextRender(() => {
+      const el = this.footer()?.nativeElement;
+      if (!el || !('IntersectionObserver' in window)) return;
+      const seen = new IntersectionObserver(([e]) => this.footerSeen.set(e.isIntersecting), { rootMargin: '0px 0px -90px 0px' });
+      seen.observe(el);
+      this.destroyRef.onDestroy(() => seen.disconnect());
+    });
     this.account.restore();   // affiche « Mon compte » si une session client existe déjà
     this.router.events.subscribe((e) => { if (e instanceof NavigationEnd) { this.url.set(e.urlAfterRedirects); this.menuOpen.set(false); } });
     let first = true;
