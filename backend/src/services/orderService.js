@@ -1,7 +1,7 @@
 'use strict';
 const config = require('../config/env');
 const { pool, withTransaction } = require('../config/db');
-const { toCents, fromCents } = require('../utils/money');
+const { toCents, fromCents, formatMoney } = require('../utils/money');
 const { generateOrderNumber, generateTrackingCode, TRACKING_CODE_RE, phoneDigits, samePhone, parseJson, paginate } = require('../utils/helpers');
 const { conflict, notFound, badRequest, forbidden } = require('../utils/errors');
 const notify = require('./notifyService');
@@ -143,7 +143,7 @@ async function createOrder(input, idempotencyKey, customerId = null) {
       await conn.query(
         `INSERT INTO notifications (type, title, body, order_id) VALUES ('NEW_ORDER', ?, ?, ?)`,
         [`Nouvelle commande ${orderNumber}`,
-          `${input.customerName} · ${itemCount} article${itemCount > 1 ? 's' : ''} · ${fromCents(totalCents)} ${config.shop.currency}`, orderId]);
+          `${input.customerName} · ${itemCount} article${itemCount > 1 ? 's' : ''} · ${formatMoney(totalCents / 100, config.shop.currency)}`, orderId]);
 
       return { orderNumber, trackingCode, status: 'EN_ATTENTE', total: totalCents / 100, currency: config.shop.currency, createdAt: new Date().toISOString() };
     });

@@ -1,16 +1,14 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { ConfigService } from '../core/config.service';
 import { Attributes, OrderStatus, STATUS_LABELS } from '../core/models';
-import { attributesLabel } from '../core/utils';
+import { attributesLabel, formatMoney } from '../core/utils';
 
 @Pipe({ name: 'money', standalone: true, pure: false })
 export class MoneyPipe implements PipeTransform {
   private cfg = inject(ConfigService);
   transform(v: number | null | undefined, currency?: string): string {
     if (v == null) return '';
-    const cur = currency || this.cfg.currency();
-    try { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: cur }).format(v); }
-    catch { return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(v)} ${cur}`; }   // devise hors norme ISO : milliers groupés, sans décimales inutiles
+    return formatMoney(v, currency || this.cfg.currency());
   }
 }
 

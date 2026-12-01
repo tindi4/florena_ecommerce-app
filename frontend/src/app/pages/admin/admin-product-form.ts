@@ -5,7 +5,7 @@ import { ApiService, toApiError } from '../../core/api.service';
 import { ConfigService } from '../../core/config.service';
 import { ToastService } from '../../core/toast.service';
 import { AdminCategory, AdminProduct, Attributes } from '../../core/models';
-import { compareOptionValues } from '../../core/utils';
+import { compareOptionValues, currencyLabel, formatMoney } from '../../core/utils';
 import { ImgPipe } from '../../shared/pipes';
 import { ConfirmDialog } from '../../shared/confirm-dialog';
 
@@ -103,7 +103,7 @@ const STEPS = [
               @if (!multi()) {
                 @if (variantGroups()[0]; as g) {
                   <div class="grid cols-2 mt" [formGroup]="g">
-                    <div class="field"><label for="sp">Prix de vente ({{ cfg.currency() }})</label><input id="sp" class="input" type="number" min="0" step="0.01" formControlName="price" /></div>
+                    <div class="field"><label for="sp">Prix de vente ({{ currencyLabel(cfg.currency()) }})</label><input id="sp" class="input" type="number" min="0" step="0.01" formControlName="price" /></div>
                     <div class="field"><label for="ss">Quantité en stock</label><input id="ss" class="input" type="number" min="0" step="1" formControlName="stockQuantity" /></div>
                   </div>
                 }
@@ -130,7 +130,7 @@ const STEPS = [
 
                   <h3 class="mt">2. Prix et stock de départ</h3>
                   <div class="row gap wrap">
-                    <div class="field" style="margin:0"><label for="dp">Prix ({{ cfg.currency() }})</label><input id="dp" class="input" style="width:130px" type="number" min="0" step="0.01" [value]="defPrice()" (input)="defPrice.set(+$any($event.target).value)" /></div>
+                    <div class="field" style="margin:0"><label for="dp">Prix ({{ currencyLabel(cfg.currency()) }})</label><input id="dp" class="input" style="width:130px" type="number" min="0" step="0.01" [value]="defPrice()" (input)="defPrice.set(+$any($event.target).value)" /></div>
                     <div class="field" style="margin:0"><label for="ds">Stock de chacune</label><input id="ds" class="input" style="width:130px" type="number" min="0" step="1" [value]="defStock()" (input)="defStock.set(+$any($event.target).value)" /></div>
                     @if (advanced()) {
                       <div class="field" style="margin:0"><label for="nf">Pointures de</label><input id="nf" class="input" style="width:90px" type="number" min="1" max="99" [value]="numFrom()" (input)="numFrom.set(+$any($event.target).value)" /></div>
@@ -225,14 +225,15 @@ export class AdminProductForm implements OnInit {
   private rev = signal(0);
   /** Aperçus des photos choisies mais pas encore envoyées. */
   previews = computed(() => this.pending().map((f) => URL.createObjectURL(f)));
+  readonly currencyLabel = currencyLabel;
   hasOptions = computed(() => this.optionNames().length > 0);
   categoryName = computed(() => { this.rev(); const id = this.form.controls.categoryId.value; return this.categories().find((c) => c.id === id)?.name ?? 'Aucune'; });
   private prices = () => this.variants.controls.map((g) => Number(g.value.price) || 0);
   priceLabel = computed(() => {
     this.rev();
     const p = this.prices(); if (!p.length) return '—';
-    const min = Math.min(...p), max = Math.max(...p), cur = this.cfg.currency();
-    return min === max ? `${min} ${cur}` : `de ${min} à ${max} ${cur}`;
+    const min = Math.min(...p), max = Math.max(...p), money = (v: number) => formatMoney(v, this.cfg.currency());
+    return min === max ? money(min) : `de ${money(min)} à ${money(max)}`;
   });
   totalStock = computed(() => { this.rev(); return this.variants.controls.reduce((n, g) => n + (Number(g.value.stockQuantity) || 0), 0); });
   warnings = computed(() => {

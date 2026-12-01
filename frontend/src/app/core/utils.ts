@@ -38,6 +38,17 @@ export function findVariant(variants: Variant[], selection: Attributes): Variant
 export const attributesLabel = (a: Attributes | undefined | null): string =>
   a ? Object.entries(a).map(([k, v]) => `${k} : ${v}`).join(' · ') : '';
 
+/** Nom affiché d'une devise : le code XOF (ou XAF) se lit « FCFA ». */
+export const currencyLabel = (code: string): string => (code === 'XOF' || code === 'XAF' ? 'FCFA' : code);
+
+/** Montant lisible : « 35 000 FCFA » (sans décimales), sinon le format habituel de la devise. */
+export function formatMoney(v: number, code: string): string {
+  // \u00a0 : espace insécable, le montant et « FCFA » restent sur la même ligne.
+  if (currencyLabel(code) === 'FCFA') return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(v)}\u00a0FCFA`;
+  try { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: code }).format(v); }
+  catch { return `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(v)} ${code}`; }   // devise hors norme ISO
+}
+
 export function newIdempotencyKey(): string {
   const a = new Uint8Array(16);
   crypto.getRandomValues(a);
