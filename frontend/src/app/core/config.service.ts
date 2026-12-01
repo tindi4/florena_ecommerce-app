@@ -54,7 +54,8 @@ export class ConfigService {
       const root = document.documentElement.style;
       root.setProperty('--brand', s.primaryColor);
       root.setProperty('--brand-ink', textColorOn(s.primaryColor));
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.primaryColor);
+      // Barre du navigateur mobile : la couleur de « Réglages » dans l'administration, le violet du site (index.html) côté client.
+      if (location.pathname.startsWith('/admin')) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.primaryColor);
     }
     document.title = s.shopName;
   }

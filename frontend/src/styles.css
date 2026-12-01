@@ -36,6 +36,9 @@
 }
 /* Site public : fond blanc (l'administration garde son fond gris, qui détache les cartes). */
 html:not(:has(.adm, .login-page)) { --bg: #ffffff; }
+/* Site public : violet, quelle que soit la couleur de « Réglages » (qui reste celle de l'administration).
+   !important : la couleur de « Réglages » est posée en style sur <html> (voir ConfigService.applyBranding). */
+html:not(:has(.adm, .login-page)) { --brand: #5f2182 !important; --brand-ink: #ffffff !important; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font); font-variant-numeric: lining-nums; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 14px; font-weight: 400; -webkit-font-smoothing: antialiased; }
