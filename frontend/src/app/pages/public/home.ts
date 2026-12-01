@@ -54,7 +54,7 @@ const UNIVERS = [
       <div class="section-head">
         <div><span class="eyebrow">Nos univers</span><h2>Élégante, du sac aux talons</h2></div>
       </div>
-      <div class="univers" #rail (scroll)="onRailScroll()" (touchstart)="auto = false" (pointerdown)="auto = false">
+      <div class="univers" #rail (scroll)="onRailScroll()" (pointerdown)="stopAuto()">
         @for (u of univers(); track u.key) {
           <a class="utile" [routerLink]="['/catalogue']" [queryParams]="u.params">
             <span class="utile-img">@for (src of u.imgs; track src; let i = $index) { <img [src]="src" alt="" loading="lazy" [class.on]="i === slide() % u.imgs.length" /> }</span>
@@ -121,6 +121,8 @@ export class Home implements OnInit, OnDestroy {
   /** Sur téléphone, les vignettes « Nos univers » défilent une à une ; le défilement automatique s'arrête dès que le visiteur y touche. */
   rail = viewChild<ElementRef<HTMLElement>>('rail');
   auto = true;
+  /** Méthode sans valeur de retour : écrire (pointerdown)="auto = false" vaut « false », et Angular annulerait le geste (page bloquée sur les images). */
+  stopAuto() { this.auto = false; }
   current = signal(0);
   private timer = setInterval(() => { this.slide.update((n) => n + 1); this.advance(); }, 4000);
   private advance() {
