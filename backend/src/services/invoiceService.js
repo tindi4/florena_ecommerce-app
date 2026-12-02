@@ -53,7 +53,7 @@ function draw({ order, items }, shop) {
     doc.on('end', () => resolve({ buffer: Buffer.concat(chunks), filename: `${order.order_number}.pdf` }));
     doc.on('error', reject);
 
-    const money = (v) => formatMoney(v, order.currency);
+    const money = (v) => formatMoney(v, config.shop.currency);   // devise de la boutique : d’anciennes commandes portent « EUR »
     const paid = order.payment_status === 'PAYE';
     const left = 48; const right = 547; const brand = shop.color; const muted = '#566372';
 

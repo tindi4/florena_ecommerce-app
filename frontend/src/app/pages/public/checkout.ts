@@ -17,13 +17,13 @@ import { AttrsPipe, MoneyPipe } from '../../shared/pipes';
     <div class="container section">
       <header class="page-head"><span class="eyebrow">Dernière étape</span><h1>Finaliser ma commande</h1></header>
       @if (!cart.lines().length) {
-        <div class="empty"><h3>Votre panier est vide</h3><a class="btn" routerLink="/catalogue">Voir le catalogue</a></div>
+        <div class="empty"><h3>Votre panier est vide</h3><a class="btn gold" routerLink="/catalogue">Voir le catalogue</a></div>
       } @else {
         @if (problems().length) {
           <div class="notice error" role="alert">
             <p>{{ message() }}</p>
             <ul>@for (p of problems(); track $index) { <li>{{ p }}</li> }</ul>
-            <a class="btn sm" routerLink="/panier">Vérifier mon panier</a>
+            <a class="btn gold sm" routerLink="/panier">Vérifier mon panier</a>
           </div>
         } @else if (message()) { <div class="notice error" role="alert">{{ message() }}</div> }
         <div class="cart-grid">
@@ -76,7 +76,7 @@ import { AttrsPipe, MoneyPipe } from '../../shared/pipes';
               </div>
             }
             <p class="hint">Aucun paiement n'est demandé en ligne. Nous vous contactons pour confirmer et convenir du règlement.</p>
-            <button class="btn block" type="submit" [disabled]="submitting()">@if (submitting()) { Envoi en cours… } @else { Confirmer ma commande }</button>
+            <button class="btn gold block" type="submit" [disabled]="submitting()">@if (submitting()) { Envoi en cours… } @else { Confirmer ma commande }</button>
           </form>
           <aside class="card summary">
             <h2>Votre commande</h2>

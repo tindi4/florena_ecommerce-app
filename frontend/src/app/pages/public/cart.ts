@@ -14,7 +14,7 @@ import { ImgPipe, MoneyPipe, AttrsPipe } from '../../shared/pipes';
     <div class="container section">
       <header class="page-head"><span class="eyebrow">Votre sélection</span><h1>Mon panier</h1></header>
       @if (!cart.lines().length) {
-        <div class="empty"><h3>Votre panier est vide</h3><p>Parcourez le catalogue pour ajouter des articles.</p><a class="btn" routerLink="/catalogue">Voir le catalogue</a></div>
+        <div class="empty"><h3>Votre panier est vide</h3><p>Parcourez le catalogue pour ajouter des articles.</p><a class="btn gold" routerLink="/catalogue">Voir le catalogue</a></div>
       } @else {
         @for (n of notices(); track n) { <div class="notice warn" role="alert">{{ n }}</div> }
         <div class="cart-grid">
@@ -45,7 +45,7 @@ import { ImgPipe, MoneyPipe, AttrsPipe } from '../../shared/pipes';
             <div class="row between"><span>Articles</span><span>{{ cart.count() }}</span></div>
             <div class="row between total"><span>Total</span><strong>{{ cart.total() | money }}</strong></div>
             <a class="btn ghost block" routerLink="/catalogue">Continuer mes achats</a>
-            <a class="btn block" routerLink="/commande" [class.disabled]="blocked()" [attr.aria-disabled]="blocked()">Passer à la commande</a>
+            <a class="btn gold block" routerLink="/commande" [class.disabled]="blocked()" [attr.aria-disabled]="blocked()">Passer à la commande</a>
             @if (!account.customer()) {
               <p class="join-note">Envie d'aller plus vite la prochaine fois ? <a routerLink="/connexion" [queryParams]="{mode: 'creer', retour: '/panier'}">Créez votre compte</a> : vos coordonnées seront déjà prêtes.</p>
             }

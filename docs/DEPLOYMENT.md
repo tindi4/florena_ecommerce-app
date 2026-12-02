@@ -20,7 +20,7 @@ Cookies `SameSite=Lax`, pas de CORS cross-origin.
    CORS_ORIGINS=https://boutique.example.com
    COOKIE_SAMESITE=lax
    TRUST_PROXY=true
-   SHOP_NAME=Ma Boutique   SHOP_CURRENCY=EUR
+   SHOP_NAME=Ma Boutique   SHOP_CURRENCY=XOF
    ```
    `chmod 600 .env`. Ne jamais le versionner.
 5. **Migrations + admin** : `npm run migrate` puis `npm run create-admin`.

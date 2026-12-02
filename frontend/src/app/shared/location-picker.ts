@@ -24,7 +24,7 @@ export interface PickedLocation { latitude: number; longitude: number; label: st
         @if (maps.enabled) {
           <input class="input" style="flex:1;min-width:200px" type="search" placeholder="Rechercher une adresse ou un quartier" #q
             (keydown.enter)="$event.preventDefault(); search(q.value)" aria-label="Rechercher sur la carte" />
-          <button type="button" class="btn sm" (click)="search(q.value)" [disabled]="busy()">Rechercher</button>
+          <button type="button" class="btn gold sm" (click)="search(q.value)" [disabled]="busy()">Rechercher</button>
         }
       </div>
       @if (maps.enabled) { <div #mapEl class="locmap" [class.hidden]="!mapReady()" role="application" aria-label="Carte pour choisir votre position"></div> }

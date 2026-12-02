@@ -59,7 +59,7 @@ import { Stars } from '../../shared/stars';
                     <span aria-live="polite">{{ qty() }}</span>
                     <button type="button" (click)="qty.set(Math.min(v.stock, qty() + 1))" [disabled]="qty() >= v.stock" aria-label="Augmenter">+</button>
                   </div>
-                  <button type="button" class="btn grow" (click)="add(p, v)">Ajouter au panier</button>
+                  <button type="button" class="btn gold grow" (click)="add(p, v)">Ajouter au panier</button>
                 </div>
               }
             } @else if (groups().length) { <p class="notice warn">Cette combinaison n'est pas proposée. Choisissez une autre option.</p> }

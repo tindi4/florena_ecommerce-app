@@ -33,7 +33,7 @@ const STEPS: { status: OrderStatus; label: string; hint: string }[] = [
   template: `
     <div class="container section narrow">
       <header class="page-head"><span class="eyebrow">Suivi en direct</span><h1>Où en est ma commande ?</h1></header>
-      <div class="tabs gold" role="tablist">
+      <div class="tabs" role="tablist">
         <button role="tab" type="button" class="tab" [class.on]="mode() === 'simple'" [attr.aria-selected]="mode() === 'simple'" (click)="mode.set('simple')">Avec mon téléphone</button>
         <button role="tab" type="button" class="tab" [class.on]="mode() === 'code'" [attr.aria-selected]="mode() === 'code'" (click)="mode.set('code')">Avec mon code</button>
       </div>
@@ -165,7 +165,7 @@ const STEPS: { status: OrderStatus; label: string; hint: string }[] = [
               <div class="field"><label>Ma localisation</label><app-location-picker (changed)="onLocation($event)" /></div>
               <div class="field"><label for="em">Laissez un message <span class="muted">(facultatif)</span></label><textarea id="em" class="input" formControlName="comment" maxlength="1000"></textarea></div>
               @if (editError()) { <div class="notice error" role="alert">{{ editError() }}</div> }
-              <div class="row gap wrap"><button class="btn" type="submit" [disabled]="saving()">Enregistrer les modifications</button><button type="button" class="btn ghost" (click)="editing.set(false)">Annuler</button></div>
+              <div class="row gap wrap"><button class="btn gold" type="submit" [disabled]="saving()">Enregistrer les modifications</button><button type="button" class="btn ghost" (click)="editing.set(false)">Annuler</button></div>
             </form>
           }
         </section>

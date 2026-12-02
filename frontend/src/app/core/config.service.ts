@@ -14,7 +14,7 @@ export class ConfigService {
   defaultMapCenter = { lat: 6.1725, lng: 1.2314 };
   readonly shopName = signal('Ma Boutique');
   readonly currency = signal('XOF');
-  private fixedCurrency = false;   // devise imposée par config.json : elle prime sur celle de l'API
+  fixedCurrency = false;   // devise imposée par config.json : elle prime sur celle de l'API
   readonly delivery = signal<DeliverySettings>({ suggestedFee: 1000 });
   readonly shopWhatsapp = signal('');
   readonly primaryColor = signal('#0d4f4c');

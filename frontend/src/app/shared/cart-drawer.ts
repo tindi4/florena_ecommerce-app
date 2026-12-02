@@ -63,7 +63,7 @@ import { AttrsPipe, ImgPipe, MoneyPipe } from './pipes';
           <footer class="drawer-foot">
             <div class="drawer-total"><span>Total</span><strong>{{ cart.total() | money }}</strong></div>
             <p class="muted small">Livraison précisée à la commande · aucun paiement en ligne.</p>
-            <a class="btn block" routerLink="/commande" (click)="cart.closeDrawer()">Passer la commande</a>
+            <a class="btn gold block" routerLink="/commande" (click)="cart.closeDrawer()">Passer la commande</a>
             <button type="button" class="btn ghost block drawer-continue" (click)="cart.closeDrawer()">Continuer mes achats</button>
             <a class="drawer-cartlink" routerLink="/panier" (click)="cart.closeDrawer()">Voir le panier en détail</a>
           </footer>

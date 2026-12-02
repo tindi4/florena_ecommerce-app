@@ -164,9 +164,9 @@ const write = (key: string, value: unknown) => { try { localStorage.setItem(key,
 
         <section class="card mt">
           <h2>Apparence</h2>
-          <div class="row gap" role="radiogroup" aria-label="Thème">
-            <button type="button" class="chip" [class.on]="theme.theme() === 'light'" [attr.aria-checked]="theme.theme() === 'light'" role="radio" (click)="setTheme('light')">☀️ Clair</button>
-            <button type="button" class="chip" [class.on]="theme.theme() === 'dark'" [attr.aria-checked]="theme.theme() === 'dark'" role="radio" (click)="setTheme('dark')">🌙 Sombre</button>
+          <div class="theme-opts" role="radiogroup" aria-label="Thème">
+            <button type="button" class="theme-opt day" [class.on]="theme.theme() === 'light'" [attr.aria-checked]="theme.theme() === 'light'" role="radio" (click)="setTheme('light')">Clair</button>
+            <button type="button" class="theme-opt night" [class.on]="theme.theme() === 'dark'" [attr.aria-checked]="theme.theme() === 'dark'" role="radio" (click)="setTheme('dark')">Sombre</button>
           </div>
         </section>
 

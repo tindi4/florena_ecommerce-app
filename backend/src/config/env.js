@@ -69,7 +69,7 @@ module.exports = {
   publicApiUrl: process.env.PUBLIC_API_URL || '',
   shop: {
     name: process.env.SHOP_NAME || 'Ma Boutique',
-    currency: (process.env.SHOP_CURRENCY || 'EUR').toUpperCase(),
+    currency: (clean('SHOP_CURRENCY') || 'XOF').toUpperCase(),
     address: process.env.SHOP_ADDRESS || '',
     phone: process.env.SHOP_PHONE || '',
     // Numéro WhatsApp de la boutique (format international sans +), pour « Continuer sur WhatsApp ».

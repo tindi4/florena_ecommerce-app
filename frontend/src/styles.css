@@ -249,7 +249,6 @@ main { min-height: 55vh; }
 .promise .btn { background: #fff; border-color: #fff; color: #1f2a26; }
 .promise .btn:hover { background: #eef1ef; }
 .promise .btn:hover svg { transform: translateX(4px); }
-.promise-mono { position: absolute; right: 6%; bottom: -.2em; font-size: clamp(13rem, 30vw, 24rem); font-weight: 500; line-height: 1; text-transform: uppercase; color: color-mix(in srgb, var(--brand-ink) 8%, transparent); pointer-events: none; user-select: none; }
 
 .univers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .utile { display: block; color: var(--ink); text-decoration: none; }
@@ -1085,20 +1084,23 @@ body.no-scroll { overflow: hidden; }
 .reset-msg { white-space: pre-line; font-size: .86rem; line-height: 1.5; padding: .75rem .9rem; margin: .25rem 0 .5rem; border-radius: 4px 14px 14px 14px; background: #e7f8dd; color: #1d2b1a; border: 1px solid rgba(37,211,102,.25); }
 .reset-link { font-family: ui-monospace, monospace; font-size: .78rem; margin: .3rem 0 .25rem; }
 
-/* ===== Connexion admin : photo de cuir noir (Unsplash, licence gratuite), bouton graphite, filets champagne ===== */
-.login-page { --brand: #26282c; --brand-ink: #fff; --brand-soft: #eeeeef; --brand-hover: #3a3d43; --signal: #8a7650;
-  --login-photo: url('https://images.unsplash.com/photo-1787243293233-92f3188cde4b?w=1400&q=80&fm=jpg'); }
-.login-art { background: linear-gradient(rgba(10, 10, 11, .42), rgba(10, 10, 11, .58)), var(--login-photo) center / cover #131314; }
-.login-ring { display: none; }
+/* ===== Connexion admin : noir et cercles, bouton graphite, filets champagne ===== */
+.login-page { --brand: #26282c; --brand-ink: #fff; --brand-soft: #eeeeef; --brand-hover: #3a3d43; --signal: #8a7650; }
+.login-art { background: radial-gradient(75% 60% at 50% 48%, #303238 0%, rgba(48, 50, 56, 0) 70%), linear-gradient(150deg, #1d1e21 0%, #121315 100%); }
+.login-ring { border-color: rgba(217, 197, 155, .3); } .login-ring.r2 { border-color: rgba(217, 197, 155, .18); } .login-ring.r3 { border-color: rgba(217, 197, 155, .1); }
+.login-ring.r1 { width: 540px; height: 540px; } .login-ring.r2 { width: 740px; height: 740px; } .login-ring.r3 { width: 960px; height: 960px; }
 .login-mark { background: rgba(0, 0, 0, .35); border-color: rgba(217, 197, 155, .55); color: #ece0c6; }
 .login-rule { background: #d9c59b; } .login-shop { color: #ece0c6; }
+@media (min-width: 861px) and (max-width: 1150px) { .login-ring.r1 { width: 440px; height: 440px; } .login-art .login-art-tag { font-size: 2rem; } }
 .login-card .eyebrow { color: #75633f; }
 .login-card .btn { border-color: transparent; background: #26282c; color: #fff; } .login-card .btn:hover { background: #3a3d43; }
 .login-card .input:focus { border-color: #8a7650; }
+/* Téléphone : le panneau noir d'abord, le formulaire en dessous (on fait défiler). */
 @media (max-width: 860px) {
-  .login-art { display: none; }
-  .login-panel { padding: 1.25rem; background: linear-gradient(rgba(10, 10, 11, .35), rgba(10, 10, 11, .5)), var(--login-photo) center / cover #131314; }
-  .login-card { background: #fff; border-radius: 18px; padding: 2rem 1.5rem; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); }
+  .login-art { display: grid; min-height: 74vh; min-height: 74svh; padding: 2rem 1.25rem; }
+  .login-art .login-art-tag { font-size: 1.55rem; }
+  .login-ring.r1 { width: 320px; height: 320px; } .login-ring.r2 { width: 470px; height: 470px; } .login-ring.r3 { width: 640px; height: 640px; }
+  .login-panel { min-height: 0; background: #fff; box-shadow: none; padding: 2.5rem 1.5rem 3rem; }
 }
 
 /* ===== Menu de l'administration : repliable (ordinateur), fermable (mobile) ===== */
@@ -1146,10 +1148,11 @@ body.no-scroll { overflow: hidden; }
 .hello-note.on { border-color: rgba(255, 183, 3, .7); } .hello-note.on i { background: #ffb703; box-shadow: 0 0 0 4px rgba(255, 183, 3, .25); animation: hello-pulse 1.8s ease-in-out infinite; }
 @keyframes hello-pulse { 50% { box-shadow: 0 0 0 8px rgba(255, 183, 3, 0); } }
 @media (max-width: 560px) { .hello { gap: 1rem; align-items: flex-start; } .hello-date { width: 84px; border-radius: 14px; } .hello-date b { font-size: 2.2rem; } .hello-date span, .hello-date span:first-child { font-size: .66rem; } }
-/* Icônes des tuiles : fonds pleins et vifs, icône blanche (foncée sur le jaune). */
-.adm .kpi-ico { color: #fff; box-shadow: 0 8px 16px -8px rgba(20, 24, 30, .45); } .adm .kpi-ico svg { stroke-width: 2; }
-.adm .t-amber { background: #ffb703; color: #3f2a00; } .adm .t-blue { background: #2563eb; } .adm .t-violet { background: #7c3aed; } .adm .t-green { background: #15803d; }
-.adm .t-red { background: #e02424; } .adm .t-pink { background: #db2777; } .adm .t-teal { background: #0c9d58; }
+/* Icônes : raccourcis en couleurs franches adoucies, « En ce moment » en pastel un peu soutenu. */
+.adm .quick-card .kpi-ico { color: #fff; } .adm .quick-card .kpi-ico svg { stroke-width: 2; }
+.adm .quick-card .t-amber { background: #e8b44a; color: #3f2a00; } .adm .quick-card .t-blue { background: #4d7ad6; } .adm .quick-card .t-violet { background: #8462cf; }
+.adm .kpi .t-amber { background: #fbe3b2; color: #8f5600; } .adm .kpi .t-blue { background: #d3e2fa; color: #1b4aa0; } .adm .kpi .t-violet { background: #e0d6f8; color: #51349b; } .adm .kpi .t-green { background: #cdebd8; color: #166b3a; }
+.adm .kpi .t-red { background: #fad6d2; color: #a81f15; } .adm .kpi .t-pink { background: #f8d6e4; color: #94205a; } .adm .kpi .t-teal { background: #c6ebdf; color: #0b6b55; }
 @media (max-width: 860px) { .adm-hero.photo { min-height: 200px; background: linear-gradient(rgba(12, 18, 20, .74), rgba(12, 18, 20, .74)), var(--photo) center 30% / cover #1a1416; } }
 
 /* ===== Menu de l'administration : noir graphite, initiale violette et accents dorés, indépendant de la couleur réglée dans « Réglages » ===== */
@@ -1176,7 +1179,8 @@ body.no-scroll { overflow: hidden; }
 .site-header .cart-link .cart-count { background: var(--violet); color: #fff; }
 #main .hero .btn.gold { box-shadow: 0 12px 26px rgba(141, 107, 60, .3); }
 #main .hero .btn:not(.gold, .ghost) { box-shadow: 0 8px 20px rgba(60, 64, 70, .14); }
-html:not(:has(.adm, .login-page)) :is(.btn.wa, .wa-float) { background: var(--brand); border-color: var(--brand); color: #fff; }
+html:not(:has(.adm, .login-page)) .btn.wa { background: var(--brand); border-color: var(--brand); color: #fff; }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) .foot-links a.btn.wa { color: #fff; }
 html:not(:has(.adm, .login-page)) .btn.wa:hover { background: var(--brand-hover); }
 html:not(:has(.adm, .login-page)) .wa-float { box-shadow: 0 6px 18px rgba(40, 44, 50, .2); }
 html:not(:has(.adm, .login-page)) .announce { background: var(--soft); color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -1184,37 +1188,46 @@ html:not(:has(.adm, .login-page)) .announce a { color: var(--ink); }
 /* Bas de l'accueil : clair, sur gris très pâle. */
 .promise { background: var(--soft); color: var(--ink); }
 #main .promise .eyebrow { color: var(--muted); } .promise p { color: var(--muted); opacity: 1; font-weight: 400; }
-.promise-mono { color: color-mix(in srgb, var(--ink) 5%, transparent); }
-#main .promise .btn { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); } #main .promise .btn:hover { background: var(--brand-hover); }
+.promise .container { text-align: center; } .promise p { max-width: 56ch; margin: 0 auto; }
 
-html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .tab.on { color: #d3d6da; border-color: #d3d6da; } & .track-help > svg { color: #d3d6da; } }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) { & .track-help > svg { color: #d3d6da; } }
 
 /* Petites icônes en violet (plus clair sur le thème sombre). */
 #main .trust-item > svg, .site-header .hdr-icon svg, .site-header .search svg, #main .track-help > svg, #main .acct-bell svg { color: var(--violet-ico); }
-#main :is(.kpi-ico, .btn-locate-ico) { background: var(--violet); color: #fff; }
+/* Grandes icônes : la couleur de ce qu'elles représentent (WhatsApp vert, achats et compte dorés, position bleue). */
+#main .kpi-ico { background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%); color: #fff; }
+#main .kpi-ico.t-green, .site-footer .foot-m-ico, html:not(:has(.adm, .login-page)) .wa-float { background: #1a9a4c; color: #fff; }
+#main .btn-locate-ico { background: #2563eb; color: #fff; }
 #main .eyebrow .dot { background: var(--violet-ico); }
 html[data-theme="dark"]:not(:has(.adm, .login-page)) { --violet-ico: #bfa3dc; }
-/* Doré conservé : « Se connecter » de l'accueil, connexion / création de compte et page Suivi. */
-#main :is(.auth-main .btn.block, form .btn.gold, .hero .btn.gold) { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
-#main :is(.auth-main .btn.block, form .btn.gold, .hero .btn.gold):hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
-.auth-main .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
-html[data-theme="dark"]:not(:has(.adm, .login-page)) .auth-main .tab.on { color: #d3b27c; border-color: #d3b27c; }
+/* Doré : connexion, suivi, panier et commande (classe « gold »), onglets et barres du menu. */
+html:not(:has(.adm, .login-page)) :is(#main .auth-main .btn.block, .btn.gold) { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
+html:not(:has(.adm, .login-page)) :is(#main .auth-main .btn.block, .btn.gold):hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
+html:not(:has(.adm, .login-page)) .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
+html:not(:has(.adm, .login-page)) .tab:hover { color: #8d6b3c; }
+.nav a::after { background: #8d6b3c; }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) :is(.tab.on, .tab:hover) { color: #d3b27c; border-color: #d3b27c; }
+html[data-theme="dark"]:not(:has(.adm, .login-page)) .nav a::after { background: #d3b27c; }
 
-#main .see-all .btn.gold { border-color: transparent; background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%) border-box; color: #fff; }
-#main .see-all .btn.gold:hover { background: linear-gradient(135deg, #8d6b3c 0%, #765730 50%, #5f4421 100%) border-box; }
 /* Rond du client connecté (en-tête et Mon compte) : doré, anneau doré autour d'une photo. */
 .site-header .hdr-avatar, #main .acct-avatar { background: linear-gradient(135deg, #94703d 0%, #8d6b3c 45%, #6f5128 100%); color: #fff; }
 .site-header img.hdr-avatar, #main .acct-avatar:has(img) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #a07a43; }
 .site-header .hdr-icon:has(.hdr-avatar):hover .hdr-avatar, .site-header .hdr-icon.on .hdr-avatar { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #a07a43; }
-.tabs.gold .tab.on { color: #8d6b3c; border-color: #8d6b3c; }
-html[data-theme="dark"]:not(:has(.adm, .login-page)) .tabs.gold .tab.on { color: #d3b27c; border-color: #d3b27c; }
 /* « Envoyer le message » : vert WhatsApp, assez foncé pour le texte blanc. */
 #main .btn.wa-send { background: #14843f; border-color: #14843f; color: #fff; } #main .btn.wa-send:hover { background: #0f6b33; }
+
+/* Mon compte > Apparence : « Clair » = ciel bleu et nuages, « Sombre » = nuit et nuages. */
+.theme-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: .9rem; }
+.theme-opt { display: grid; place-items: center; min-height: 96px; border: 0; border-radius: 14px; background: center / cover no-repeat; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform .15s; }
+.theme-opt:hover { transform: translateY(-2px); }
+.theme-opt.day { color: #123a5c; background-color: #a9d8f7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='white'%3E%3Cpath transform='translate(6 6)' opacity='0.95' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(112 14) scale(1.15)' opacity='0.95' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(70 -8) scale(.75)' opacity='0.71' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(-18 62) scale(1.1)' opacity='0.76' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(128 66) scale(.9)' opacity='0.71' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #8fccf5 0%, #c9e8fb 100%); }
+.theme-opt.night { color: #fff; background-color: #1c1e23; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='white'%3E%3Cpath transform='translate(6 6)' opacity='0.20' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(112 14) scale(1.15)' opacity='0.20' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(70 -8) scale(.75)' opacity='0.15' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(-18 62) scale(1.1)' opacity='0.16' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3Cpath transform='translate(128 66) scale(.9)' opacity='0.15' d='M14 34a9 9 0 0 1 1-18 13 13 0 0 1 24-4 10 10 0 0 1 8 22z'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #17181c 0%, #2b2e35 100%); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.theme-opt.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px #a07a43; }
 
 /* ===== Téléphone : pied de page « Raccourcis » ===== */
 .foot-m { display: none; }
 @media (max-width: 760px) {
-  #main .promise { background: var(--surface); padding: 3.5rem 0; } #main .promise-mono { display: none; }
+  #main .promise { background: var(--surface); padding: 3.5rem 0; }
   .site-footer { background: var(--soft); padding: 1.9rem 0 calc(1.6rem + env(safe-area-inset-bottom)); }
   .site-footer > .container { display: none; }
   .foot-m { display: block; padding-inline: 20px; }

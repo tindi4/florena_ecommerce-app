@@ -33,7 +33,7 @@ import { StatusBadge } from '../../shared/status-badge';
           </a>
         </div>
       }
-      <div class="row gap wrap" style="justify-content:center"><a class="btn" routerLink="/suivi" [fragment]="code() ?? undefined" [queryParams]="code() ? {} : {n: number()}">Suivre ma commande</a>@if (wa(); as link) { <a class="btn wa" [href]="link" target="_blank" rel="noopener">💬 Continuer sur WhatsApp</a> }<a class="btn ghost" routerLink="/catalogue">Continuer mes achats</a></div>
+      <div class="row gap wrap" style="justify-content:center"><a class="btn gold" routerLink="/suivi" [fragment]="code() ?? undefined" [queryParams]="code() ? {} : {n: number()}">Suivre ma commande</a>@if (wa(); as link) { <a class="btn wa" [href]="link" target="_blank" rel="noopener">💬 Continuer sur WhatsApp</a> }<a class="btn ghost" routerLink="/catalogue">Continuer mes achats</a></div>
     </div>`,
 })
 export class Confirmation implements OnInit {

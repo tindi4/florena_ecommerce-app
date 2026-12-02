@@ -8,7 +8,8 @@ export class MoneyPipe implements PipeTransform {
   private cfg = inject(ConfigService);
   transform(v: number | null | undefined, currency?: string): string {
     if (v == null) return '';
-    return formatMoney(v, currency || this.cfg.currency());
+    // La devise imposée par config.json prime sur celle enregistrée avec la commande (d’anciennes commandes portent « EUR »).
+    return formatMoney(v, (!this.cfg.fixedCurrency && currency) || this.cfg.currency());
   }
 }
 

@@ -17,8 +17,8 @@ function toInternational(phone) {
 function defaultConfirmationMessage(order, shopName = config.shop.name) {
   const title = order.customer_gender === 'FEMME' ? 'Madame ' : order.customer_gender === 'HOMME' ? 'Monsieur ' : '';
   const hello = `Bonjour ${title}${order.customer_name || ''}`.trim();
-  const total = formatMoney(order.total_amount, order.currency);
-  const fee = order.delivery_fee_status === 'SET' ? ` (livraison incluse : ${formatMoney(order.delivery_fee, order.currency)})` : '';
+  const total = formatMoney(order.total_amount, config.shop.currency);
+  const fee = order.delivery_fee_status === 'SET' ? ` (livraison incluse : ${formatMoney(order.delivery_fee, config.shop.currency)})` : '';
   // Le code complet est placé après « # » : le navigateur ne l'envoie jamais au serveur (ni journaux, ni en-tête Referer).
   const target = order.tracking_code ? `/suivi#${order.tracking_code}` : `/suivi?n=${order.order_number}`;
   const link = config.notify.siteUrl ? ` Suivez-la ici : ${config.notify.siteUrl}${target}` : '';
